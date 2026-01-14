@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TenderTown — Chicken Tenders</title>
+  <style>
+    :root{
+      --bg:#0b0b0f;
+      --card:#14141d;
+      --muted:#a7a7b5;
+      --text:#f3f3f7;
+      --brand:#ffb000;
+      --brand2:#ff5a3d;
+      --ring: rgba(255,176,0,.35);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 500px at 70% -10%, rgba(255,176,0,.18), transparent),
+                  radial-gradient(900px 500px at 20% 0%, rgba(255,90,61,.16), transparent),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding:0 18px}
+
+    /* NAV */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,11,15,.6);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.3px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 10px 20px rgba(255,176,0,.15);
+      display:grid; place-items:center;
+      font-weight:900; color:#1b1300;
+    }
+    nav ul{
+      list-style:none; margin:0; padding:0;
+      display:flex; gap:10px; flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    nav a{
+      padding:8px 10px; border-radius:12px;
+      color: var(--muted);
+    }
+    nav a:hover{background: rgba(255,255,255,.06); color: var(--text)}
+    .cta{
+      padding:10px 14px;
+      border-radius:14px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      color:#1b1300;
+      font-weight:800;
+      box-shadow: var(--shadow);
+      border:0;
+      cursor:pointer;
+    }
+    .cta:focus{outline:3px solid var(--ring); outline-offset:3px}
+
+    /* HERO */
+    .hero{
+      padding:44px 0 16px;
+    }
+    .hero-grid{
+      display:grid; grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .hero-card{
+      background: rgba(20,20,29,.85);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:22px;
+      overflow:hidden;
+      position:relative;
+    }
+    .badge{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:7px 10px;
+      border-radius:999px;
+      background: rgba(255,176,0,.14);
+      border:1px solid rgba(255,176,0,.22);
+      color: #ffd37a;
+      font-size:13px;
+      font-weight:700;
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height:1.1;
+    }
+    .sub{
+      color: var(--muted);
+      max-width: 56ch;
+      margin:0 0 18px;
+    }
+    .hero-actions{display:flex; gap:10px; flex-wrap:wrap}
+    .btn{
+      padding:11px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      font-weight:700;
+      cursor:pointer;
+    }
+    .btn:hover{background: rgba(255,255,255,.07)}
+    .btn.primary{
+      border:0;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      color:#1b1300;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-right{
+      display:grid; gap:14px;
+    }
+    .mini-card{
+      padding:16px;
+      background: rgba(20,20,29,.85);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .mini-title{font-weight:800; margin:0 0 6px}
+    .mini-text{margin:0; color:var(--muted); font-size:14px}
+    .stats{
+      display:grid; grid-template-columns: repeat(3, 1fr);
+      gap:10px; margin-top:14px;
+    }
+    .stat{
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius:16px;
+      padding:12px;
+    }
+    .stat b{display:block; font-size:18px}
+    .stat span{color:var(--muted); font-size:12px}
+
+    /* SECTIONS */
+    section{padding:26px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:10px; flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+    .section-title h2{margin:0; font-size:22px}
+    .section-title p{margin:0; color:var(--muted)}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .card{
+      background: rgba(20,20,29,.85);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .pill{
+      display:inline-flex;
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+      font-size:12px;
+      font-weight:700;
+      width:fit-content;
+    }
+    .price{
+      font-weight:900;
+      font-size:20px;
+      margin-top:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .add{
+      border:0;
+      background: rgba(255,176,0,.18);
+      color:#ffd37a;
+      font-weight:900;
+      border-radius:12px;
+      padding:10px 12px;
+      cursor:pointer;
+    }
+    .add:hover{background: rgba(255,176,0,.26)}
+    .muted{color:var(--muted)}
+    .two-col{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+
+    /* ORDER */
+    .order-wrap{
+      display:grid;
+      grid-template-columns: 1fr .9fr;
+      gap:14px;
+      align-items:start;
+    }
+    .cart{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(20,20,29,.85);
+      box-shadow: var(--shadow);
+      padding:16px;
+    }
+    .cart h3{margin:0 0 10px}
+    .cart-list{margin:0; padding:0; list-style:none; display:grid; gap:10px}
+    .cart-item{
+      display:flex; justify-content:space-between; gap:10px;
+      padding:10px; border-radius:14px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.03);
+    }
+    .cart-item small{color:var(--muted)}
+    .cart-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+    .danger{
+      background: rgba(255,90,61,.16);
+      border: 1px solid rgba(255,90,61,.25);
+      color:#ffb3a8;
+      padding:10px 12px;
+      border-radius:14px;
+      cursor:pointer;
+      font-weight:800;
+    }
+    .danger:hover{background: rgba(255,90,61,.22)}
+    .total{
+      margin-top:10px;
+      display:flex;
+      justify-content:space-between;
+      font-weight:900;
+      font-size:18px;
+    }
+
+    form{
+      display:grid; gap:10px;
+    }
+    label{font-size:13px; color:var(--muted); font-weight:700}
+    input, textarea, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      outline:none;
+    }
+    input:focus, textarea:focus, select:focus{
+      border-color: rgba(255,176,0,.35);
+      box-shadow: 0 0 0 4px rgba(255,176,0,.12);
+    }
+    textarea{min-height:90px; resize:vertical}
+    .note{font-size:12px; color:var(--muted)}
+    footer{
+      padding:26px 0 40px;
+      color:var(--muted);
+      border-top:1px solid rgba(255,255,255,.08);
+      margin-top:26px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns: 1fr}
+      .grid{grid-template-columns: 1fr 1fr}
+      .two-col{grid-template-columns: 1fr}
+      .order-wrap{grid-template-columns: 1fr}
+      nav ul{display:none}
+    }
+    @media (max-width: 520px){
+      .grid{grid-template-columns: 1fr}
+      .stats{grid-template-columns: 1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#home">
+          <div class="logo">🍗</div>
+          <div>
+            <div style="font-size:15px">TenderTown</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:-2px;">Chicken Tenders & Sauces</div>
+          </div>
+        </a>
+
+        <nav aria-label="Main navigation">
+          <ul>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#order">Order</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="cta" onclick="scrollToSection('order')">Order Now</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <span class="badge">🔥 Crispy • Juicy • Made Fresh</span>
+          <h1>Chicken tenders that hit different.</h1>
+          <p class="sub">
+            Hand-breaded tenders, signature sauces, and combos that actually fill you up.
+            Perfect for lunch, late-night cravings, or sharing with friends.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn primary" onclick="scrollToSection('menu')">View Menu</button>
+            <button class="btn" onclick="scrollToSection('order')">Start Order</button>
+            <button class="btn" onclick="alert('Tip: Edit business name, prices, and WhatsApp number in the code 😊')">Edit Tips</button>
+          </div>
+
+          <div class="stats" aria-label="Highlights">
+            <div class="stat">
+              <b>Fresh</b>
+              <span>Cooked to order</span>
+            </div>
+            <div class="stat">
+              <b>Fast</b>
+              <span>Pickup & delivery</span>
+            </div>
+            <div class="stat">
+              <b>Custom</b>
+              <span>Choose your sauce</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="mini-card">
+            <p class="mini-title">Today’s Best Seller 🏆</p>
+            <p class="mini-text">6-pc tender combo + fries + drink.</p>
+          </div>
+
+          <div class="mini-card">
+            <p class="mini-title">Sauce Bar 💥</p>
+            <p class="mini-text">Honey Mustard • Spicy Mayo • Garlic Parm • BBQ • Sweet Chili</p>
+          </div>
+
+          <div class="mini-card">
+            <p class="mini-title">Operating Hours 🕒</p>
+            <p class="mini-text">Mon–Sun: 12:00–10:00 PM (edit anytime)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu">
+      <div class="section-title">
+        <div>
+          <h2>Menu</h2>
+          <p>Tap “Add” to build your cart.</p>
+        </div>
+        <p class="muted">Currency: RM (edit if needed)</p>
+      </div>
+
+      <div class="grid" id="menuGrid">
+        <!-- Cards inserted by JS -->
+      </div>
+    </section>
+
+    <!-- ABOUT + VALUES -->
+    <section id="about">
+      <div class="section-title">
+        <div>
+          <h2>About TenderTown</h2>
+          <p>Short story + what makes your business special.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <span class="pill">Our Story</span>
+          <p class="muted" style="margin:0">
+            TenderTown started as a small kitchen idea: make chicken tenders that are crispy outside,
+            juicy inside, and always paired with sauces people actually love. We keep it simple:
+            fresh ingredients, consistent quality, and big portions.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill">Why People Come Back</span>
+          <ul class="muted" style="margin:0; padding-left:18px">
+            <li>Cooked fresh (not soggy)</li>
+            <li>Signature sauces (mix & match)</li>
+            <li>Combos for students & families</li>
+            <li>Friendly service + quick pickup</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews">
+      <div class="section-title">
+        <div>
+          <h2>Reviews</h2>
+          <p>Replace these with real customer feedback later.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <span class="pill">⭐⭐⭐⭐⭐</span>
+          <p style="margin:0">“Crispy and not oily. The spicy mayo is insane.”</p>
+          <p class="muted" style="margin:0">— Aina</p>
+        </div>
+        <div class="card">
+          <span class="pill">⭐⭐⭐⭐⭐</span>
+          <p style="margin:0">“Portion is big, fries are fresh, and fast pickup.”</p>
+          <p class="muted" style="margin:0">— Hakim</p>
+        </div>
+        <div class="card">
+          <span class="pill">⭐⭐⭐⭐⭐</span>
+          <p style="margin:0">“Best value combo. Garlic parm sauce is my fav.”</p>
+          <p class="muted" style="margin:0">— Sarah</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER -->
+    <section id="order">
+      <div class="section-title">
+        <div>
+          <h2>Order</h2>
+          <p>Build your cart, then submit the form.</p>
+        </div>
+      </div>
+
+      <div class="order-wrap">
+        <div class="cart">
+          <h3>Your Cart</h3>
+          <ul class="cart-list" id="cartList"></ul>
+
+          <div class="total">
+            <span>Total</span>
+            <span id="cartTotal">RM 0.00</span>
+          </div>
+
+          <div class="cart-actions">
+            <button class="btn" onclick="scrollToSection('menu')">Add More</button>
+            <button class="danger" onclick="clearCart()">Clear Cart</button>
+          </div>
+
+          <p class="note">
+            Tip: You can connect payment later (e.g., online banking link, QR, or delivery COD).
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="pill">Customer Details</span>
+
+          <form id="orderForm">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="name" placeholder="Your name" required />
+            </div>
+
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" placeholder="e.g. 01X-XXXXXXX" required />
+            </div>
+
+            <div>
+              <label for="type">Order Type</label>
+              <select id="type" name="type">
+                <option value="Pickup">Pickup</option>
+                <option value="Delivery">Delivery</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="address">Address (if delivery)</label>
+              <input id="address" name="address" placeholder="Street, area, etc." />
+            </div>
+
+            <div>
+              <label for="notes">Notes</label>
+              <textarea id="notes" name="notes" placeholder="Sauce choice, less spicy, no ice, etc."></textarea>
+            </div>
+
+            <button class="btn primary" type="submit">Submit Order</button>
+            <p class="note" id="orderStatus" aria-live="polite"></p>
+          </form>
+
+          <p class="note">
+            Optional: set WhatsApp number in the code to send orders directly.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-title">
+        <div>
+          <h2>Contact</h2>
+          <p>Put your real details here.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <span class="pill">Location</span>
+          <p class="muted" style="margin:0">
+            📍 Your area / campus / shop lot location here<br/>
+            🕒 Mon–Sun 12:00–10:00 PM<br/>
+            🚚 Delivery available (edit)
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="pill">Socials</span>
+          <p class="muted" style="margin:0">
+            Instagram: @tendertown<br/>
+            TikTok: @tendertown<br/>
+            WhatsApp: +60XXXXXXXXX
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <span>© <span id="year"></span> TenderTown</span>
+          <span class="muted">Built with ❤️ for chicken tender lovers</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // ===== EDIT THESE ITEMS (menu) =====
+    const MENU_ITEMS = [
+      { id: "t3", name: "3-Pc Tenders", desc: "Crispy tenders + 1 sauce", price: 9.90, tag: "Quick Bite" },
+      { id: "t6", name: "6-Pc Tenders", desc: "Perfect for sharing + 2 sauces", price: 17.90, tag: "Best Value" },
+      { id: "combo6", name: "6-Pc Combo", desc: "6 tenders + fries + drink", price: 22.90, tag: "Bestseller" },
+      { id: "combo9", name: "9-Pc Combo", desc: "9 tenders + 2 fries + 2 drinks", price: 34.90, tag: "Group Meal" },
+      { id: "fries", name: "Loaded Fries", desc: "Cheese + spicy mayo drizzle", price: 10.90, tag: "Snack" },
+      { id: "sauce", name: "Extra Sauce", desc: "BBQ / Honey Mustard / Spicy Mayo", price: 2.00, tag: "Add-on" },
+    ];
+
+    // ===== OPTIONAL: WhatsApp number for sending orders =====
+    // Put your number like: "60123456789" (Malaysia format without +)
+    const WHATSAPP_NUMBER = ""; // <-- add your number or leave blank
+
+    // ===== Cart state =====
+    const cart = new Map(); // id -> {item, qty}
+
+    const menuGrid = document.getElementById("menuGrid");
+    const cartList = document.getElementById("cartList");
+    const cartTotal = document.getElementById("cartTotal");
+    const orderForm = document.getElementById("orderForm");
+    const orderStatus = document.getElementById("orderStatus");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Render menu
+    function renderMenu(){
+      menuGrid.innerHTML = "";
+      MENU_ITEMS.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+          <span class="pill">${item.tag}</span>
+          <div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;">
+            <div>
+              <div style="font-weight:900; font-size:18px;">${escapeHtml(item.name)}</div>
+              <div class="muted" style="font-size:14px;">${escapeHtml(item.desc)}</div>
+            </div>
+          </div>
+          <div class="price">
+            <span>RM ${item.price.toFixed(2)}</span>
+            <button class="add" type="button" onclick="addToCart('${item.id}')">Add</button>
+          </div>
+        `;
+        menuGrid.appendChild(card);
+      });
+    }
+
+    function addToCart(id){
+      const item = MENU_ITEMS.find(x => x.id === id);
+      if(!item) return;
+
+      const current = cart.get(id);
+      const qty = current ? current.qty + 1 : 1;
+      cart.set(id, { item, qty });
+
+      renderCart();
+      // small feedback
+      orderStatus.textContent = `Added: ${item.name}`;
+      setTimeout(() => { orderStatus.textContent = ""; }, 1200);
+    }
+
+    function removeFromCart(id){
+      const current = cart.get(id);
+      if(!current) return;
+      if(current.qty <= 1) cart.delete(id);
+      else cart.set(id, { item: current.item, qty: current.qty - 1 });
+      renderCart();
+    }
+
+    function clearCart(){
+      cart.clear();
+      renderCart();
+      orderStatus.textContent = "Cart cleared.";
+      setTimeout(() => { orderStatus.textContent = ""; }, 1200);
+    }
+
+    function renderCart(){
+      cartList.innerHTML = "";
+      if(cart.size === 0){
+        const li = document.createElement("li");
+        li.className = "muted";
+        li.textContent = "Your cart is empty. Add items from the menu.";
+        cartList.appendChild(li);
+        cartTotal.textContent = "RM 0.00";
+        return;
+      }
+
+      let total = 0;
+      for(const [id, entry] of cart.entries()){
+        const { item, qty } = entry;
+        total += item.price * qty;
+
+        const li = document.createElement("li");
+        li.className = "cart-item";
+        li.innerHTML = `
+          <div>
+            <div style="font-weight:900">${escapeHtml(item.name)}</div>
+            <small>RM ${item.price.toFixed(2)} × ${qty}</small>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="btn" type="button" onclick="removeFromCart('${id}')" aria-label="Remove one">−</button>
+            <button class="btn" type="button" onclick="addToCart('${id}')" aria-label="Add one">+</button>
+          </div>
+        `;
+        cartList.appendChild(li);
+      }
+
+      cartTotal.textContent = `RM ${total.toFixed(2)}`;
+    }
+
+    // Form submit
+    orderForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      if(cart.size === 0){
+        orderStatus.textContent = "Please add at least one item to your cart.";
+        return;
+      }
+
+      const data = new FormData(orderForm);
+      const name = data.get("name").toString().trim();
+      const phone = data.get("phone").toString().trim();
+      const type = data.get("type").toString();
+      const address = data.get("address").toString().trim();
+      const notes = data.get("notes").toString().trim();
+
+      // Build order summary
+      let itemsText = "";
+      let total = 0;
+      for(const { item, qty } of cart.values()){
+        itemsText += `• ${item.name} × ${qty} (RM ${(item.price*qty).toFixed(2)})\n`;
+        total += item.price * qty;
+      }
+
+      const summary =
+`New Order 🍗
+Name: ${name}
+Phone: ${phone}
+Type: ${type}
+Address: ${address || "-"}
+Items:
+${itemsText}
+Total: RM ${total.toFixed(2)}
+Notes: ${notes || "-"}`;
+
+      // If WhatsApp number exists, open WhatsApp with message
+      if(WHATSAPP_NUMBER){
+        const url = `https://wa.me/${encodeURIComponent(WHATSAPP_NUMBER)}?text=${encodeURIComponent(summary)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+        orderStatus.textContent = "Opening WhatsApp to send your order...";
+      } else {
+        // Otherwise just show confirmation
+        orderStatus.textContent = "Order submitted! (Add your WhatsApp number in code to send automatically.)";
+        console.log(summary);
+      }
+
+      // Reset
+      orderForm.reset();
+      cart.clear();
+      renderCart();
+    });
+
+    // Smooth scroll
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.scrollIntoView({ behavior:"smooth", block:"start" });
+    }
+
+    function escapeHtml(str){
+      return str.replace(/[&<>"']/g, (m) => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+      }[m]));
+    }
+
+    // Init
+    renderMenu();
+    renderCart();
+  </script>
+</body>
+</html>
